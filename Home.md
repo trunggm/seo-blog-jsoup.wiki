@@ -1,7 +1,9 @@
 # Blog SEO soup
-1. unwrap toan bo the a co trong noi dung bai post.
+## 1. unwrap toan bo the a co trong noi dung bai post.
 
-`
+mot ham co ban de lay noi dung bai post:
+
+```
 //Js function must return array of string link
 
 // ham nay unwrap toan bo the a trong noi dung dc lay 
@@ -16,15 +18,15 @@ function beforePost(document)
 {
     var data = new Array();
     // lay tieu de cua bai viet 
-    var title = document.select(\'div.main div h1\').text();
+    var title = document.select('div.main div h1').text();
     data['title'] = title;
     
     // lay noi dung bai viet
-    var content = document.select(\'article div div:nth-child(5)\');
+    var content = document.select('article div div:nth-child(5)');
     // unwrap a select element
     content.select('a').unwrap();
     //log(content);
     data['content'] = content.html();
    return data;
-}                                                	
-                                                	`
+}
+```
