@@ -1,0 +1,1 @@
+##Ham lay noi dung va chinh sua luon bai viet trc khi post
