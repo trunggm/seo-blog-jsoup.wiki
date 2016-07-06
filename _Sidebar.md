@@ -1,6 +1,7 @@
 # Them mot anh va mot dong title tom tat vao bai viet, chinh sua bai viet
 
 ```
+
 //Js function must return array of string link
 function beforePost(document)
 {
@@ -12,11 +13,11 @@ function beforePost(document)
     var src = imgHeader.attr('src');
     var content = document.select('#drr-container');
     
-    // them mot tieu de con vao bai viet
-    content.prepend('<div style="color:#6E6A6B; font-size:22px; font-weight: 500;">'+smallTitle+'</div>')
-    // them mot anh vao dau bai viet 
     content.prepend('<img src="'+src+'">');
-    // xoa bo cac thanh phan thua
+    // them mot tieu de con vao bai viet
+    // dung chuan cho small title
+    content.prepend('<h2 style="font-weight: 300; font-family: \''+'Open Sans'+'\', sans-serif;">'+smallTitle+'</h2>');
+    
     content.select('code').remove();
     content.select('a').unwrap();
     content.select('aside').remove();
