@@ -80,7 +80,7 @@ function beforePost(document)
             'http://files.itproportal.com/wp-content/uploads/2015/01/Mobile-device-management-900x506.jpg',
             'http://previews.123rf.com/images/agencyby/agencyby1305/agencyby130500018/19413167-Business-people-discussing-graphs-on-the-laptop-sitting-at-the-table-Close-up-of-hands-and-laptop-Stock-Photo.jpg',
             'http://www.dqindia.com/wp-content/uploads/2015/04/mobility.jpg'];
-    var randomIndex = Math.floor(Math.random()*11);
+    var randomIndex = Math.floor(Math.random()*imgDefault.length);
     var srcHeader = imgDefault[randomIndex];
     if(imgHeaderArray.length>0){
         // neu bai viet co anh thi thay no bang anh cua bai viet 
