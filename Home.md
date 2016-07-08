@@ -63,3 +63,27 @@ function beforePost(document)
     return data;
 }
 ```
+
+
+### chu y chung ta co the dat nhieu anh mac dinh roi chon random  trong so chung khi chung ta can:
+```
+ // nen chon tu 8 den 10 img mac dinh sau do chon random
+    var imgDefault = [
+            'http://www.rapidvaluesolutions.com/wp-content/uploads/2013/03/mobility-integration.gif',
+            'https://vceplus.com/wp-content/uploads/2015/04/Best-Enterprise-Mobility.jpg',
+            'http://corporate.ford.com/microsites/sustainability-report-2013-14/images/content/sr13_mobility_bg_large.gif',
+            'http://creintech.com/img/enpmob.jpg',
+            'http://54.174.189.58/wp-content/uploads/2015/03/36423497-1024x833.jpeg',
+            'http://www.informationsecuritybuzz.com/wp-content/uploads/Enterprise-Mobility_5.jpg',
+            'http://www.pbotech.com/wp-content/uploads/2015/07/mobility-038295c5.png',
+            'https://www.perceptive-solutions.com/wp-content/uploads/2014/06/mobility.jpg',
+            'http://files.itproportal.com/wp-content/uploads/2015/01/Mobile-device-management-900x506.jpg',
+            'http://previews.123rf.com/images/agencyby/agencyby1305/agencyby130500018/19413167-Business-people-discussing-graphs-on-the-laptop-sitting-at-the-table-Close-up-of-hands-and-laptop-Stock-Photo.jpg',
+            'http://www.dqindia.com/wp-content/uploads/2015/04/mobility.jpg'];
+    var randomIndex = Math.floor(Math.random()*11);
+    var srcHeader = imgDefault[randomIndex];
+    if(imgHeaderArray.length>0){
+        // neu bai viet co anh thi thay no bang anh cua bai viet 
+        srcHeader = imgHeaderArray[0].attr('src');
+    }
+```
