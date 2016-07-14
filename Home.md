@@ -12,11 +12,11 @@ mot ham co ban de lay noi dung bai post:
 function beforePost(document)
 {
     var data = new Array();
-    var title = document.select('title selector is here').text();
+    var title = document.select('#title').text();
     data['title'] = title;
 
     // lay small title cua bai viet
-    var smallTitleSelector = document.select('header.article__header > div > h1');
+    var smallTitleSelector = document.select('#dek');
     var smallTitle = title;
     if(smallTitleSelector.size()>0){
         smallTitle = smallTitleSelector.text();
@@ -25,7 +25,7 @@ function beforePost(document)
     // de anh mac dinh cua bai viet
     // chung ta lay anh cover cua bai viet, co the co nhieu img trung selector vi vay chung ta se chuyen no
     // thanh mot array sau do moi xu ly
-    var imgHeaderArray = document.select('span.article__imgWrapper > img').toArray();
+    var imgHeaderArray = document.select('img#hero-img').toArray();
 
     // neu ko co image cover thi chung ta se su dung mot image mac dinh cho bai viet
     // srcHeader = 'https://smhttp-nex.nexcesscdn.net/803313/static/images/blog/2016-02/button.jpg'
@@ -37,7 +37,7 @@ function beforePost(document)
     }
 
     // tiep thep chung ta chon phan contentWeb chinh cua web:
-    var contentWeb = document.select('section.article__body');
+    var contentWeb = document.select('#primary > div.article-body--text');
     // xu ly cac thanh phan ko can thiet:
     contentWeb.select('div').remove();
     contentWeb.select('aside').remove();
@@ -54,7 +54,7 @@ function beforePost(document)
     var content = document.select('#content-post');
 
     // them cover anh vs source srcHearder tu trc vao bai viet, co the kem them css
-    content.prepend('<img src="'+srcHeader+'">');
+    content.prepend('<img src="'+srcHeader+'" style="width: inherit!important; height: auto!important;">');
     // them sumary smallTitle da lay o tren vao dau bai viet 
     content.prepend('<h2 style="font-weight: 300; font-family: \''+'Open Sans'+'\', sans-serif;">'+smallTitle+'</h2>');
     // chen noi dung vao cuoi bai
