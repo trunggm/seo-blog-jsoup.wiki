@@ -87,3 +87,19 @@ function beforePost(document)
         srcHeader = imgHeaderArray[0].attr('src');
     }
 ```
+
+
+Sau khi lay dc noi dung anh, chung ta can xu ly anh theo noi dung
+```
+// xu ly anh
+    // append mot the anh phia sau mot the co chua anh goc
+    var imgArray = contentWeb.select("table").toArray();
+    //log(imgArray.length);
+    if(imgArray.length>0){
+        for(var i=0; i<imgArray.length; i++){
+            var img  = imgArray[i].select('img');
+            var imgSrc = img.attr('src');
+            imgArray[i].after('<img src="'+imgSrc+'" style="width: inherit!important; height: auto!important;">');
+        }
+    }
+```
