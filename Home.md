@@ -21,6 +21,10 @@ function beforePost(document)
     if(smallTitleSelector.size()>0){
         smallTitle = smallTitleSelector.text();
     }
+     
+    // lua chon co lay anh mac dinh cua bai viet va small title hay ko mac dinh la true
+    var smallTitleOption = true;
+    var imgHeaderOption = true;
 
     // de anh mac dinh cua bai viet
     // chung ta lay anh cover cua bai viet, co the co nhieu img trung selector vi vay chung ta se chuyen no
@@ -54,9 +58,11 @@ function beforePost(document)
     var content = document.select('#content-post');
 
     // them cover anh vs source srcHearder tu trc vao bai viet, co the kem them css
-    content.prepend('<img src="'+srcHeader+'" style="width: inherit!important; height: auto!important;">');
+    if(imgHeaderOption)
+        content.prepend('<img src="'+srcHeader+'" style="width: inherit!important; height: auto!important;">');
     // them sumary smallTitle da lay o tren vao dau bai viet 
-    content.prepend('<h2 style="font-weight: 300; font-family: \''+'Open Sans'+'\', sans-serif;">'+smallTitle+'</h2>');
+    if(smallTitleOption)
+        content.prepend('<h2 style="font-weight: 300; font-family: \''+'Open Sans'+'\', sans-serif;">'+smallTitle+'</h2>');
     // chen noi dung vao cuoi bai
     content.append(contentWeb);
     data['content'] = content.html();
